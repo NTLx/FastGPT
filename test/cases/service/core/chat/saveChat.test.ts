@@ -624,6 +624,11 @@ describe('pushChatRecords', () => {
                 text: { content: 'Option 1' }
               }
             ]
+          },
+          aiContent: {
+            obj: ChatRoleEnum.AI,
+            value: [],
+            responseData: []
           }
         },
         { appId: testAppId, teamId: testTeamId, tmbId: testTmbId }
@@ -651,6 +656,7 @@ describe('pushChatRecords', () => {
         chatId: props.chatId,
         obj: ChatRoleEnum.AI
       });
+      console.log(chatItem?.value, 1212);
       if (chatItem) {
         if (chatItem.obj === ChatRoleEnum.AI) {
           const lastValue = chatItem.value[chatItem.value.length - 1];
@@ -703,6 +709,11 @@ describe('pushChatRecords', () => {
                 text: { content: JSON.stringify({ username: 'john_doe' }) }
               }
             ]
+          },
+          aiContent: {
+            obj: ChatRoleEnum.AI,
+            value: [],
+            responseData: []
           }
         },
         { appId: testAppId, teamId: testTeamId, tmbId: testTmbId }

@@ -140,23 +140,24 @@ function SkillLabelPlugin({
     });
   }, [selectedSkills, editor, onClickSkill]);
 
-  // Monitor skill node mutations for tracking purposes
-  // Note: We don't automatically remove tools from toolbar when deleted from prompt
-  // User can manually delete tools from toolbar, which will show as invalid in prompt
+  // Monitor skill node mutations and notify parent on destruction
   useEffect(() => {
     const unregister = editor.registerMutationListener(SkillNode, (mutatedNodes) => {
-      // Track skill node creation for future reference
+      const currentState = editor.getEditorState();
+
       mutatedNodes.forEach((mutation, nodeKey) => {
-        if (mutation === 'created') {
-          const currentState = editor.getEditorState();
-          const node = currentState._nodeMap.get(nodeKey);
-          if (node instanceof SkillNode) {
-            const skillId = node.getSkillKey();
-            previousIdsRef.current.set(nodeKey, skillId);
+        if (mutation === 'destroyed') {
+          const removedId = previousIdsRef.current.get(nodeKey);
+          if (removedId) {
+            onRemoveSkill(removedId);
           }
-        } else if (mutation === 'destroyed') {
-          // Clean up reference when node is destroyed
           previousIdsRef.current.delete(nodeKey);
+          return;
+        }
+
+        const node = currentState._nodeMap.get(nodeKey);
+        if (node instanceof SkillNode) {
+          previousIdsRef.current.set(nodeKey, node.getSkillKey());
         }
       });
     });
@@ -172,7 +173,7 @@ function SkillLabelPlugin({
     });
 
     return unregister;
-  }, [editor]);
+  }, [editor, onRemoveSkill]);
 
   return null;
 }
