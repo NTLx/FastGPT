@@ -97,7 +97,7 @@ export const runToolCall = async (props: DispatchToolModuleProps): Promise<RunTo
       avatar: toolNode?.avatar || ''
     };
   };
-  console.dir(tools, { depth: null });
+
   // 工具响应原始值
   const toolRunResponses: DispatchFlowResponse[] = [];
 

@@ -164,7 +164,7 @@ export const dispatchRunTools = async (props: DispatchToolModuleProps): Promise<
             skip: !hasReadFilesTool,
             userInput: runtimePrompt2ChatsValue({
               text: userChatInput,
-              files: userFiles as UserChatItemFileItemType[]
+              files: userFiles
             })
           })
         }
@@ -341,7 +341,7 @@ const getMultiInput = async ({
   requestOrigin?: string;
   maxFiles: number;
   customPdfParse?: boolean;
-  inputFiles: UserChatItemValueItemType['file'][];
+  inputFiles: UserChatItemFileItemType[];
   hasReadFilesTool: boolean;
   usageId?: string;
   appId: string;
@@ -380,7 +380,9 @@ const getMultiInput = async ({
 
   return {
     documentQuoteText: text,
-    userFiles: fileLinks.map((url) => parseUrlToFileType(url)).filter(Boolean)
+    userFiles: fileLinks
+      .map((url) => parseUrlToFileType(url))
+      .filter(Boolean) as UserChatItemFileItemType[]
   };
 };
 

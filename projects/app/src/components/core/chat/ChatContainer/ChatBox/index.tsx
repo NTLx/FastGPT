@@ -452,7 +452,7 @@ const ChatBox = ({
       generatingScroll(forceScroll);
     }
   );
-  console.log(chatRecords, lastInteractive, 'chatRecords');
+
   // 重置输入内容
   const resetInputVal = useMemoizedFn(({ text = '', files = [] }: ChatBoxInputType) => {
     if (!TextareaDom.current) return;

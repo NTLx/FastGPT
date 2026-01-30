@@ -72,7 +72,7 @@ export class S3HelperBotSource extends S3PrivateBucket {
     const { fileKey } = getFileS3Key.helperBot({ type, chatId, userId, filename });
     return await this.createPresignedPutUrl(
       { rawKey: fileKey, filename },
-      { expiredHours: expiredTime ? differenceInHours(new Date(), expiredTime) : 24 }
+      { expiredHours: expiredTime ? differenceInHours(expiredTime, new Date()) : 1 }
     );
   }
 
