@@ -2,7 +2,6 @@ import type { SkillToolType } from '@fastgpt/global/core/ai/skill/type';
 import { splitCombineToolId } from '@fastgpt/global/core/app/tool/utils';
 import type { localeType } from '@fastgpt/global/common/i18n/type';
 import { getChildAppPreviewNode } from '../../../../../../app/tool/controller';
-import { AppToolSourceEnum } from '@fastgpt/global/core/app/tool/constants';
 import { ReadPermissionVal } from '@fastgpt/global/support/permission/constant';
 import { authAppByTmbId } from '../../../../../../../support/permission/app/auth';
 import { addLog } from '../../../../../../../common/system/log';
@@ -196,16 +195,17 @@ export const agentSkillToToolRuntime = async ({
             if (!app) return [];
             const toolList = await getMCPChildren(app);
 
-            const parentId = mcpToolsetVal.toolId ?? toolNode.pluginId;
+            const toolSetId = mcpToolsetVal.toolId ?? toolNode.pluginId;
             const children = toolList.map((tool, index) => {
               const newToolNode = getMCPToolRuntimeNode({
+                toolSetId,
+                nodeId: `${toolSetId}${index}`,
                 avatar: toolNode.avatar,
-                tool,
-                // New ?? Old
-                parentId
+                tool: {
+                  ...tool,
+                  name: `${toolNode.name}/${tool.name}`
+                }
               });
-              newToolNode.nodeId = `${parentId}${index}`; // ID 不能随机，否则下次生成时候就和之前的记录对不上
-              newToolNode.name = `${toolNode.name}/${tool.name}`;
 
               return newToolNode;
             });
@@ -238,7 +238,7 @@ export const agentSkillToToolRuntime = async ({
                 },
                 nodeId: `${pluginId}${index}`,
                 avatar: toolNode.avatar,
-                parentId: pluginId
+                toolSetId: pluginId
               });
 
               return newToolNode;

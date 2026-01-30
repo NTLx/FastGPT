@@ -405,13 +405,14 @@ export async function getChildAppPreviewNode({
         workflow: {
           nodes: [
             getMCPToolRuntimeNode({
+              nodeId: getNanoid(6),
+              toolSetId: item._id,
+              avatar: item.avatar,
               tool: {
                 description: tool.description,
                 inputSchema: tool.inputSchema,
-                name: tool.name
-              },
-              avatar: item.avatar,
-              parentId: item._id
+                name: `${item.name}/${tool.name}`
+              }
             })
           ],
           edges: []
@@ -443,14 +444,15 @@ export async function getChildAppPreviewNode({
         workflow: {
           nodes: [
             getHTTPToolRuntimeNode({
+              nodeId: getNanoid(6),
+              toolSetId: item._id,
               tool: {
                 description: tool.description,
                 inputSchema: tool.inputSchema,
                 outputSchema: tool.outputSchema,
                 name: `${item.name}/${tool.name}`
               },
-              avatar: item.avatar,
-              parentId: item._id
+              avatar: item.avatar
             })
           ],
           edges: []

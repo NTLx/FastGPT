@@ -3,6 +3,10 @@ import type { LLMRequestRecordSchemaType } from '@fastgpt/global/openapi/core/ai
 
 export const LLMRequestRecordCollectionName = 'llm_request_records';
 
+const expiredDays = process.env.LLM_REQUEST_TRACKING_RETENTION_DAYS
+  ? Number(process.env.LLM_REQUEST_TRACKING_RETENTION_DAYS)
+  : 7;
+
 const LLMRequestRecordSchema = new Schema({
   requestId: {
     type: String,
@@ -20,7 +24,7 @@ const LLMRequestRecordSchema = new Schema({
   createdAt: {
     type: Date,
     default: () => new Date(),
-    expires: 7 * 24 * 60 * 60 // 7 days
+    expires: expiredDays * 24 * 60 * 60 // n days
   }
 });
 
