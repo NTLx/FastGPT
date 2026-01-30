@@ -241,7 +241,7 @@ export const useSkillManager = ({
         if (tool.pluginData?.error) {
           return 'invalid';
         }
-        return tool.configStatus || 'unconfigured';
+        return tool.configStatus || 'noConfig';
       })();
       return {
         ...tool,

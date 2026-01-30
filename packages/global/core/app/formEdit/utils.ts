@@ -83,6 +83,8 @@ export const checkNeedsUserConfiguration = (toolTemplate: FlowNodeTemplateType):
         if (input.toolDescription) return false;
         // 禁用流的不需要配置
         if (input.key === NodeInputKeyEnum.forbidStream) return false;
+        // 历史记录不需要配置
+        if (input.key === NodeInputKeyEnum.history) return false;
         // 系统输入配置需要配置
         if (input.key === NodeInputKeyEnum.systemInputConfig) return true;
 
@@ -112,7 +114,7 @@ export const getToolConfigStatus = ({
   if (!needsConfig) {
     return {
       needConfig: false,
-      status: 'unconfigured'
+      status: 'noConfig'
     };
   }
 

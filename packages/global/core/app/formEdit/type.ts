@@ -8,7 +8,7 @@ export type AgentSubAppItemType = {};
 
 /* ===== Tool ===== */
 export const SelectedToolItemTypeSchema = FlowNodeTemplateTypeSchema.extend({
-  configStatus: z.enum(['unconfigured', 'waitingForConfig', 'configured', 'invalid']).optional()
+  configStatus: z.enum(['noConfig', 'waitingForConfig', 'configured', 'invalid']).optional()
 });
 export type SelectedToolItemType = z.infer<typeof SelectedToolItemTypeSchema>;
 
