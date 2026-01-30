@@ -7,7 +7,8 @@ import {
   GetLLMRequestRecordParamsSchema,
   LLMRequestRecordSchema
 } from '@fastgpt/global/openapi/core/ai/api';
-import { LimitTypeEnum, teamFrequencyLimit } from '@fastgpt/service/common/api/frequencyLimit';
+import { addSeconds } from 'date-fns';
+import { authFrequencyLimit } from '@fastgpt/service/common/system/frequencyLimit/utils';
 
 export type GetRecordQuery = {
   requestId: string;
@@ -21,21 +22,15 @@ async function handler(
   req: ApiRequestProps,
   res: ApiResponseType
 ): Promise<GetRecordResponse | undefined> {
-  const { teamId } = await authCert({ req, authToken: true });
+  const { tmbId } = await authCert({ req, authToken: true });
 
-  if (
-    !(await teamFrequencyLimit({
-      teamId,
-      type: LimitTypeEnum.custom,
-      res,
-      options: {
-        limit: 3,
-        seconds: 1
-      }
-    }))
-  ) {
-    return;
-  }
+  await authFrequencyLimit({
+    eventId: `${tmbId}-getrecords`,
+    maxAmount: 60,
+    expiredTime: addSeconds(new Date(), 60)
+  }).catch((err) => {
+    return Promise.reject('Frequency limit exceeded');
+  });
 
   const { requestId } = GetLLMRequestRecordParamsSchema.parse(req.query);
 
